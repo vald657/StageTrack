@@ -95,10 +95,11 @@ Pour remettre les données de démonstration à zéro : `php artisan migrate:fre
 | `backend` | `php artisan test` | tests automatisés (base `stagetrack_test`) |
 | `backend` | `php artisan schedule:work` | rappels automatiques en local |
 | `backend` | `php artisan route:list --path=api` | liste des routes de l'API |
-| `frontend` | `npm run build` | version de production dans `frontend/dist` |
+| `frontend` | `npm run build` | version de production dans `backend/public/spa` (servie par Laravel) |
 | `frontend` | `npm run lint` | analyse du code |
 
 ## Documentation détaillée
 
+- [DEPLOIEMENT.md](DEPLOIEMENT.md) : mise en ligne sur O2Switch (un seul domaine pour l'API et l'interface)
 - [backend/README.md](backend/README.md) : règles métier, routes de l'API, structure du code Laravel
 - [frontend/README.md](frontend/README.md) : structure des pages et composants React

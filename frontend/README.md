@@ -13,7 +13,7 @@ npm run dev               # http://localhost:5173
 
 L'API doit tourner en parallèle : `php artisan serve --port=8010` dans `../backend`.
 
-Autres commandes : `npm run build` (production dans `dist/`), `npm run lint`.
+Autres commandes : `npm run build` (production dans `../backend/public/spa`, voir `DEPLOIEMENT.md`), `npm run lint`.
 
 ## Comptes de démonstration
 
