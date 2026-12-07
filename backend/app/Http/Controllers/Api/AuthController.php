@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\TwoFactorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -67,7 +68,7 @@ class AuthController extends Controller
         ], 201);
     }
 
-    public function login(Request $request): JsonResponse
+    public function login(Request $request, TwoFactorService $twoFactor): JsonResponse
     {
         $data = $request->validate([
             'email' => ['required', 'email'],
@@ -80,6 +81,11 @@ class AuthController extends Controller
         }
         if ($user->status === 'suspended') {
             return response()->json(['message' => __('messages.auth.suspended')], 403);
+        }
+
+        // Double authentification : pas de jeton avant la saisie du code reçu par e-mail.
+        if ($twoFactor->required($user)) {
+            return response()->json($twoFactor->start($user));
         }
 
         return response()->json([
@@ -117,6 +123,12 @@ class AuthController extends Controller
     }
 
     private function payload(User $user): array
+    {
+        return self::payloadFor($user);
+    }
+
+    /** Utilisateur renvoyé au frontend (connexion, inscription, code de double authentification). */
+    public static function payloadFor(User $user): array
     {
         $user->load($user->isStudent() ? 'studentProfile' : 'company');
 

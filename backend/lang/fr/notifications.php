@@ -5,6 +5,21 @@ return [
     'salutation' => "L'équipe StageTrack",
     'open' => 'Ouvrir StageTrack',
 
+    'login_code' => [
+        'subject' => 'Votre code de connexion StageTrack : :code',
+        'body' => 'Voici votre code de connexion à usage unique :',
+        'expire' => 'Il expire dans :minutes minutes et ne fonctionne qu\'une fois.',
+        'warning' => "Si vous n'essayez pas de vous connecter, quelqu'un connaît votre mot de passe : changez-le dès maintenant. Ne communiquez jamais ce code.",
+    ],
+
+    'password_reset' => [
+        'subject' => 'Réinitialisation de votre mot de passe',
+        'body' => 'Vous avez demandé à réinitialiser le mot de passe de votre compte StageTrack.',
+        'action' => 'Choisir un nouveau mot de passe',
+        'expire' => 'Ce lien expire dans :minutes minutes.',
+        'ignore' => "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe ne change pas.",
+    ],
+
     'account_validated' => ['subject' => 'Votre compte entreprise est validé', 'body' => 'Vous pouvez désormais publier des offres de stage sur StageTrack.'],
     'account_suspended' => ['subject' => 'Votre compte a été suspendu', 'body' => 'Votre compte a été suspendu par un administrateur. Motif : :motif'],
     'offer_approved' => ['subject' => 'Offre publiée : :offre', 'body' => 'Votre offre « :offre » a été validée et est maintenant visible par les étudiants.'],

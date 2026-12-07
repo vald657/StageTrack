@@ -5,6 +5,21 @@ return [
     'salutation' => 'The StageTrack team',
     'open' => 'Open StageTrack',
 
+    'login_code' => [
+        'subject' => 'Your StageTrack sign-in code: :code',
+        'body' => 'Here is your one-time sign-in code:',
+        'expire' => 'It expires in :minutes minutes and works only once.',
+        'warning' => 'If you are not trying to sign in, someone knows your password: change it now. Never share this code.',
+    ],
+
+    'password_reset' => [
+        'subject' => 'Reset your password',
+        'body' => 'You asked to reset the password of your StageTrack account.',
+        'action' => 'Choose a new password',
+        'expire' => 'This link expires in :minutes minutes.',
+        'ignore' => 'If you did not make this request, ignore this message: your password stays the same.',
+    ],
+
     'account_validated' => ['subject' => 'Your company account has been approved', 'body' => 'You can now publish internship offers on StageTrack.'],
     'account_suspended' => ['subject' => 'Your account has been suspended', 'body' => 'Your account has been suspended by an administrator. Reason: :motif'],
     'offer_approved' => ['subject' => 'Offer published: :offre', 'body' => 'Your offer ":offre" has been approved and is now visible to students.'],

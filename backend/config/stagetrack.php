@@ -24,4 +24,14 @@ return [
     ],
 
     'locales' => ['fr', 'en'],
+
+    // Double authentification : code à 6 chiffres envoyé par e-mail à chaque connexion
+    // (sauf comptes de démonstration en .test). STAGETRACK_2FA=false pour la couper.
+    'two_factor' => [
+        'enabled' => env('STAGETRACK_2FA', true),
+        'ttl_minutes' => 10,
+        'max_attempts' => 5,
+        'max_resends' => 3,
+        'resend_after_seconds' => 60,
+    ],
 ];

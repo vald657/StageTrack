@@ -27,6 +27,12 @@ class StageTrackNotification extends Notification
 
     public function via(object $notifiable): array
     {
+        // Domaine réservé .test (comptes de démonstration) : aucune boîte réelle,
+        // on évite un envoi voué à l'échec qui ferait échouer la requête.
+        if (str_ends_with(strtolower((string) $notifiable->email), '.test')) {
+            return ['database'];
+        }
+
         return ['mail', 'database'];
     }
 

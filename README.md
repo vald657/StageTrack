@@ -88,6 +88,8 @@ Pour remettre les données de démonstration à zéro : `php artisan migrate:fre
 11. Rappels automatiques (rapports en retard, candidatures sans réponse)
 12. Interface et API bilingues français / anglais
 
+Sécurité des comptes : double authentification par code à 6 chiffres envoyé par e-mail à chaque connexion, et « mot de passe oublié » par lien e-mail. Les comptes de démonstration (adresses en `.test`) n'ont pas de boîte mail : ils se connectent sans code.
+
 ## Commandes utiles
 
 | Où | Commande | Rôle |

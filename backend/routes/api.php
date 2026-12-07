@@ -17,6 +17,10 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('throttle:auth')->group(function () {
     Route::post('auth/register', [Api\AuthController::class, 'register']);
     Route::post('auth/login', [Api\AuthController::class, 'login']);
+    Route::post('auth/two-factor/verify', [Api\TwoFactorController::class, 'verify']);
+    Route::post('auth/two-factor/resend', [Api\TwoFactorController::class, 'resend']);
+    Route::post('auth/forgot-password', [Api\PasswordResetController::class, 'forgot']);
+    Route::post('auth/reset-password', [Api\PasswordResetController::class, 'reset']);
 });
 
 Route::get('offers', [Api\OfferController::class, 'index']);

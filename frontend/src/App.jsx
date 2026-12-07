@@ -22,6 +22,7 @@ import CompanyPublic from './pages/public/CompanyPublic'
 import Home from './pages/public/Home'
 import NotFound from './pages/public/NotFound'
 import OfferDetail from './pages/public/OfferDetail'
+import { ForgotPassword, ResetPassword } from './pages/public/PasswordReset'
 import Offers from './pages/public/Offers'
 import Verify from './pages/public/Verify'
 import InternshipDetail from './pages/shared/InternshipDetail'
@@ -54,6 +55,8 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="connexion" element={user ? <Navigate to={homeFor(user)} replace /> : <Auth mode="login" />} />
         <Route path="inscription" element={user ? <Navigate to={homeFor(user)} replace /> : <Auth mode="register" />} />
+        <Route path="mot-de-passe-oublie" element={<ForgotPassword />} />
+        <Route path="reinitialiser" element={<ResetPassword />} />
         <Route path="verifier/:reference" element={<Verify />} />
         <Route path="entreprises/:id" element={<CompanyPublic />} />
         {/* Le catalogue reste public ; un étudiant connecté le voit dans son espace. */}

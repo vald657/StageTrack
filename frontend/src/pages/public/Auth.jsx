@@ -1,6 +1,7 @@
 import { Building2, Check, Eye, EyeOff, GraduationCap, LogIn, QrCode, ShieldCheck, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import TwoFactorStep from '../../components/TwoFactorStep'
 import { Button, Card, ErrorBox, Field } from '../../components/ui'
 import { homeFor, useAuth } from '../../context/AuthContext'
 import { useI18n } from '../../context/I18nContext'
@@ -23,6 +24,7 @@ export default function Auth({ mode }) {
   const [errors, setErrors] = useState({})
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [twoFactor, setTwoFactor] = useState(null)
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   const submit = async (e) => {
@@ -30,12 +32,18 @@ export default function Auth({ mode }) {
     setBusy(true); setError(null); setErrors({})
     try {
       const user = isLogin ? await login(form.email, form.password) : await register({ ...form, role })
+      if (user?.twoFactor) { setTwoFactor(user.twoFactor); return }
       if (!isLogin && user.role === 'company') toast.success(tr('Compte créé. Un administrateur doit le valider avant que vous puissiez publier.', 'Account created. An administrator must approve it before you can publish.'))
       navigate(location.state?.from ?? homeFor(user), { replace: true })
     } catch (err) {
       setErrors(fieldErrors(err))
       setError(errorMessage(err))
     } finally { setBusy(false) }
+  }
+
+  const finish = (user) => navigate(location.state?.from ?? homeFor(user), { replace: true })
+  const cancelTwoFactor = (message) => {
+    setTwoFactor(null); setForm((f) => ({ ...f, password: '' })); setError(message ?? null)
   }
 
   const pwdChecks = [
@@ -65,6 +73,7 @@ export default function Auth({ mode }) {
           <Link to="/connexion" state={location.state} className={`flex items-center justify-center gap-2 rounded-lg py-2 ${isLogin ? 'bg-white text-primary shadow-sm' : 'text-ink-soft'}`}><LogIn className="size-4" />{tr('Connexion', 'Sign in')}</Link>
         </div>
 
+        {isLogin && twoFactor ? <TwoFactorStep initial={twoFactor} onDone={finish} onCancel={cancelTwoFactor} /> : (
         <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
           {!isLogin && (
             <fieldset>
@@ -114,6 +123,7 @@ export default function Auth({ mode }) {
                 <button type="button" onClick={() => setShowPwd((s) => !s)} className="absolute right-3 top-2.5 text-outline" aria-label={tr('Afficher le mot de passe', 'Show password')}>{showPwd ? <EyeOff className="size-5" /> : <Eye className="size-5" />}</button>
               </div>
             </Field>
+            {isLogin && <p className="mt-1.5 text-right text-sm"><Link to="/mot-de-passe-oublie" className="font-medium text-primary">{tr('Mot de passe oublié ?', 'Forgot password?')}</Link></p>}
             {!isLogin && <Field label={tr('Confirmer', 'Confirm')}><input type={showPwd ? 'text' : 'password'} className="input" value={form.password_confirmation} onChange={set('password_confirmation')} autoComplete="new-password" required /></Field>}
           </div>
           {!isLogin && (
@@ -132,6 +142,7 @@ export default function Auth({ mode }) {
               : <>{tr('Déjà inscrit ?', 'Already registered?')} <Link to="/connexion" className="font-medium text-primary">{tr('Connectez-vous', 'Sign in')}</Link></>}
           </p>
         </form>
+        )}
       </Card>
     </div>
   )

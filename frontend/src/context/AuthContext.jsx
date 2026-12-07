@@ -40,7 +40,12 @@ export function AuthProvider({ children }) {
     return data.user
   }, [setLang])
 
-  const login = useCallback(async (email, password) => start((await api.post('/auth/login', { email, password })).data), [start])
+  // Double authentification : sans jeton dans la réponse, on renvoie l'étape « code » au formulaire.
+  const login = useCallback(async (email, password) => {
+    const { data } = await api.post('/auth/login', { email, password })
+    return data.two_factor ? { twoFactor: data } : start(data)
+  }, [start])
+  const verifyCode = useCallback(async (challenge, code) => start((await api.post('/auth/two-factor/verify', { challenge, code })).data), [start])
   const register = useCallback(async (payload) => start((await api.post('/auth/register', payload)).data), [start])
 
   const logout = useCallback(async () => {
@@ -49,7 +54,7 @@ export function AuthProvider({ children }) {
     setUser(null)
   }, [])
 
-  const value = useMemo(() => ({ user, loading, login, register, logout, refresh, setUser }), [user, loading, login, register, logout, refresh])
+  const value = useMemo(() => ({ user, loading, login, verifyCode, register, logout, refresh, setUser }), [user, loading, login, verifyCode, register, logout, refresh])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

@@ -77,6 +77,20 @@ php artisan migrate --force
 php artisan config:cache && php artisan route:cache
 ```
 
+## Tester les e-mails
+
+Envoie un exemple de chacun des 18 e-mails de StageTrack, par le vrai serveur SMTP, sans créer de compte :
+
+```bash
+cd ~/stagetrack/backend && php artisan stagetrack:test-mails votre.adresse@exemple.com
+```
+
+Options : `--only=application_status` pour un seul e-mail, `--lang=en` pour la version anglaise.
+
+## Double authentification
+
+À chaque connexion, un code à 6 chiffres est envoyé par e-mail (valable 10 minutes, 5 essais). Les comptes de démonstration en `.test` en sont dispensés. Pour la couper (panne de messagerie par exemple) : `STAGETRACK_2FA=false` dans `.env`, puis `php artisan config:cache`.
+
 ## Dépannage
 
 | Symptôme | Cause probable |
