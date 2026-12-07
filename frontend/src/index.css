@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Jetons du design system (maquettes Stitch, DESIGN.md) */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #0b6b3a;
+  --color-primary-dark: #005129;
+  --color-primary-soft: #e3f4e9;
+  --color-primary-fixed: #9ff5b7;
+  --color-secondary: #c8102e;
+  --color-secondary-soft: #ffdad8;
+  --color-accent: #f2b705;
+  --color-accent-soft: #ffdf9d;
+  --color-accent-ink: #5b4300;
+
+  --color-surface: #fafaf7;
+  --color-surface-low: #f4f4f1;
+  --color-surface-mid: #eeeeeb;
+  --color-surface-high: #e8e8e5;
+  --color-ink: #1a1c1b;
+  --color-ink-soft: #3f4940;
+  --color-outline: #6f7a70;
+  --color-outline-soft: #dfe3dd;
+
+  --radius-DEFAULT: 0.5rem;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface text-ink font-sans antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+}
+
+@layer components {
+  .card { @apply bg-white rounded-2xl border border-outline-soft/70 shadow-soft; }
+  .input {
+    @apply w-full rounded-lg border border-outline-soft bg-surface-low px-3 py-2.5 text-sm text-ink
+      placeholder:text-outline focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20
+      disabled:opacity-60;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-wider text-primary; }
+}

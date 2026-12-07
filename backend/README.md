@@ -1,7 +1,7 @@
 # StageTrack — Backend (API Laravel 12)
 
 API REST JSON de la plateforme de gestion des stages StageTrack (mini-projet web 3IL4).
-Le frontend React (dossier `../frontend`, à venir) consomme cette API ; React n'accède jamais directement à MySQL.
+Le frontend React (dossier `../frontend`, voir son README) consomme cette API ; React n'accède jamais directement à MySQL.
 
 ## Prérequis
 

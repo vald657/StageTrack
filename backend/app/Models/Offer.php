@@ -28,7 +28,7 @@ class Offer extends Model
         return [
             'filieres' => 'array',
             'competences' => 'array',
-            'date_limite' => 'date',
+            'date_limite' => 'date:Y-m-d',
             'published_at' => 'datetime',
         ];
     }

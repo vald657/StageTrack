@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 
 class InternshipController extends Controller
 {
-    private const RELATIONS = ['application.offer.company:id,raison_sociale,ville', 'application.student.user:id,name,email', 'certificate', 'evaluation'];
+    private const RELATIONS = ['application.offer.company:id,raison_sociale,ville', 'application.student.user:id,name,email,phone', 'certificate', 'evaluation'];
 
     public function index(Request $request): JsonResponse
     {
@@ -55,6 +55,7 @@ class InternshipController extends Controller
                 'en_retard' => max(0, $internship->expectedReports() - $submitted),
             ],
             'grille_evaluation' => Evaluation::CRITERES,
+            'stagiaire_a_un_cv' => (bool) $internship->application->student->cv_path,
         ]);
     }
 
@@ -88,7 +89,12 @@ class InternshipController extends Controller
         abort_unless($internship->evaluation()->exists(), 422, __('messages.internship.evaluation_required'));
 
         $certificate = DB::transaction(function () use ($internship, $certificates) {
-            $internship->update(['statut' => 'termine', 'completed_at' => now()]);
+            // Fin anticipée : l'attestation doit porter la date réelle de fin, pas la date prévue.
+            $internship->update([
+                'statut' => 'termine',
+                'completed_at' => now(),
+                'date_fin' => $internship->date_fin->isFuture() ? today() : $internship->date_fin,
+            ]);
 
             return $certificates->issue($internship);
         });

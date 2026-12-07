@@ -41,8 +41,7 @@
     <p>
         @if($cursus){{ $cursus }},@endif
         a effectué un stage au poste de <strong>{{ $offer->titre }}</strong>
-        du <strong>{{ $internship->date_debut->format('d/m/Y') }}</strong> au <strong>{{ $internship->date_fin->format('d/m/Y') }}</strong>.
-    </p>
+        du <strong>{{ $internship->date_debut->format('d/m/Y') }}</strong> au <span style="white-space: nowrap"><strong>{{ $internship->date_fin->format('d/m/Y') }}</strong>.</span>    </p>
 
     @if($evaluation)
         <p style="margin-top:22px"><strong>Évaluation du stagiaire</strong> — note globale : {{ number_format($evaluation->note_globale, 1, ',', ' ') }} / 5</p>

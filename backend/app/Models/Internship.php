@@ -18,7 +18,7 @@ class Internship extends Model
 
     protected function casts(): array
     {
-        return ['date_debut' => 'date', 'date_fin' => 'date', 'completed_at' => 'datetime'];
+        return ['date_debut' => 'date:Y-m-d', 'date_fin' => 'date:Y-m-d', 'completed_at' => 'datetime'];
     }
 
     public function application(): BelongsTo

@@ -77,6 +77,8 @@ class InternshipTest extends TestCase
 
         $this->postJson("/api/company/internships/{$this->internship->id}/complete")->assertOk()->assertJsonStructure(['certificate' => ['reference', 'verification_url']]);
         $this->postJson("/api/company/internships/{$this->internship->id}/complete")->assertUnprocessable();
+        // Fin confirmée avant la date prévue : l'attestation porte la date réelle.
+        $this->assertSame(today()->toDateString(), $this->internship->fresh()->date_fin->toDateString());
 
         $cert = Certificate::first();
         Storage::disk('local')->assertExists($cert->pdf_path);

@@ -64,7 +64,7 @@ class RecruitmentTest extends TestCase
             ->assertUnprocessable()->assertJsonValidationErrors('date_debut');
 
         $this->patchJson("/api/company/applications/{$app->id}/status", ['statut' => 'acceptee', 'date_debut' => '2027-01-04'])
-            ->assertOk()->assertJsonPath('internship.date_fin', '2027-04-04T00:00:00.000000Z');
+            ->assertOk()->assertJsonPath('internship.date_fin', '2027-04-04');
 
         // Une candidature acceptée ne peut plus bouger.
         $this->patchJson("/api/company/applications/{$app->id}/status", ['statut' => 'refusee'])->assertUnprocessable();

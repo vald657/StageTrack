@@ -16,6 +16,9 @@ use Illuminate\Support\Str;
  */
 class CertificateService
 {
+    /** Date signée telle que stockée en base : la signature ne dépend pas du fuseau de l'application. */
+    private const SIGNED_DATE = 'Y-m-d H:i:s';
+
     public function issue(Internship $internship): Certificate
     {
         $reference = 'ST-'.now()->format('Y').'-'.Str::upper(Str::random(8));
@@ -24,7 +27,7 @@ class CertificateService
         $certificate = Certificate::create([
             'internship_id' => $internship->id,
             'reference' => $reference,
-            'signature' => $this->sign($reference, $internship->id, $issuedAt->timestamp),
+            'signature' => $this->sign($reference, $internship->id, $issuedAt->format(self::SIGNED_DATE)),
             'issued_at' => $issuedAt,
         ]);
 
@@ -35,14 +38,14 @@ class CertificateService
         return $certificate;
     }
 
-    public function sign(string $reference, int $internshipId, int $issuedAtTimestamp): string
+    public function sign(string $reference, int $internshipId, string $issuedAt): string
     {
-        return hash_hmac('sha256', "{$reference}|{$internshipId}|{$issuedAtTimestamp}", config('app.key'));
+        return hash_hmac('sha256', "{$reference}|{$internshipId}|{$issuedAt}", config('app.key'));
     }
 
     public function verify(Certificate $certificate, ?string $signature): bool
     {
-        $expected = $this->sign($certificate->reference, $certificate->internship_id, $certificate->issued_at->timestamp);
+        $expected = $this->sign($certificate->reference, $certificate->internship_id, $certificate->issued_at->format(self::SIGNED_DATE));
 
         return $signature !== null
             && hash_equals($certificate->signature, $expected)
